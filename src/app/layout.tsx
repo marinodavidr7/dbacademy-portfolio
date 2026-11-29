@@ -45,7 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="es"
       className={`${plusJakarta.variable} ${dmSans.variable} ${ibmPlexMono.variable} ${fraunces.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-zinc-50 text-zinc-950 selection:bg-blue-700/15 selection:text-blue-950">
+      <body className="min-h-full flex flex-col bg-[var(--paper)] text-[var(--text)] selection:bg-[var(--gold)]/30 selection:text-[var(--ink-900)]">
         <AuthProvider>{children}</AuthProvider>
       </body>
     </html>

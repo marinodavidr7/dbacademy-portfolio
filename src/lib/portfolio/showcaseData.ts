@@ -35,6 +35,7 @@ export interface PortfolioCertificate {
   issuedAt: string;
   credentialCode: string;
   track: string;
+  verificationUrl?: string;
 }
 
 export interface PortfolioSkillGroup {
@@ -80,7 +81,7 @@ export const SAMPLE_PORTFOLIOS: ExtendedPortfolioData[] = [
       created_at: '2026-03-10T10:00:00Z',
       updated_at: '2026-11-18T14:30:00Z',
     },
-    cohort: 'Cohorte 2026-II · Matrícula DBA-408',
+    cohort: 'Grupo 2026-II · Matrícula DBA-408',
     specialty: 'Data Engineering & SQL',
     availability: 'Disponible para roles Senior / Mid',
     projects: [
@@ -154,6 +155,7 @@ export const SAMPLE_PORTFOLIOS: ExtendedPortfolioData[] = [
         issuedAt: 'Oct 2026',
         credentialCode: 'DBA-PG-2026-0891',
         track: 'Especialización DBRE',
+        verificationUrl: 'https://dbacademy.dev/certificados/DBA-PG-2026-0891',
       },
       {
         id: 'cert-2',
@@ -162,6 +164,7 @@ export const SAMPLE_PORTFOLIOS: ExtendedPortfolioData[] = [
         issuedAt: 'Jun 2026',
         credentialCode: 'DBA-DE-2026-0412',
         track: 'Data Engineering',
+        verificationUrl: 'https://dbacademy.dev/certificados/DBA-DE-2026-0412',
       },
       {
         id: 'cert-3',
@@ -170,6 +173,7 @@ export const SAMPLE_PORTFOLIOS: ExtendedPortfolioData[] = [
         issuedAt: 'Feb 2026',
         credentialCode: 'DBA-SEC-2026-0194',
         track: 'Cloud Security',
+        verificationUrl: 'https://dbacademy.dev/certificados/DBA-SEC-2026-0194',
       },
     ],
     skills: [
@@ -207,7 +211,7 @@ export const SAMPLE_PORTFOLIOS: ExtendedPortfolioData[] = [
       created_at: '2026-04-02T10:00:00Z',
       updated_at: '2026-11-10T11:20:00Z',
     },
-    cohort: 'Cohorte 2026-I · Matrícula DBA-317',
+    cohort: 'Grupo 2026-I · Matrícula DBA-317',
     specialty: 'Full-Stack & Backend Systems',
     availability: 'Abierto a proyectos de producto',
     projects: [
@@ -256,6 +260,7 @@ export const SAMPLE_PORTFOLIOS: ExtendedPortfolioData[] = [
         issuedAt: 'Sep 2026',
         credentialCode: 'DBA-API-2026-0731',
         track: 'Backend Architecture',
+        verificationUrl: 'https://dbacademy.dev/certificados/DBA-API-2026-0731',
       },
       {
         id: 'cert-m2',
@@ -264,6 +269,7 @@ export const SAMPLE_PORTFOLIOS: ExtendedPortfolioData[] = [
         issuedAt: 'May 2026',
         credentialCode: 'DBA-PG-2026-0308',
         track: 'Core Databases',
+        verificationUrl: 'https://dbacademy.dev/certificados/DBA-PG-2026-0308',
       },
     ],
     skills: [
@@ -297,7 +303,7 @@ export const SAMPLE_PORTFOLIOS: ExtendedPortfolioData[] = [
       created_at: '2026-02-15T10:00:00Z',
       updated_at: '2026-11-22T09:15:00Z',
     },
-    cohort: 'Cohorte 2025-IV · Matrícula DBA-204',
+    cohort: 'Grupo 2025-IV · Matrícula DBA-204',
     specialty: 'Analytics Engineering',
     availability: 'Consultoría & Roles Lead',
     projects: [
@@ -335,6 +341,7 @@ export const SAMPLE_PORTFOLIOS: ExtendedPortfolioData[] = [
         issuedAt: 'Ago 2026',
         credentialCode: 'DBA-SQL-2026-0552',
         track: 'Analytics',
+        verificationUrl: 'https://dbacademy.dev/certificados/DBA-SQL-2026-0552',
       },
     ],
     skills: [

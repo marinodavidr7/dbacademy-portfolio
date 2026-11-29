@@ -7,28 +7,50 @@
   --font-serif: var(--font-serif), Georgia, serif;
 }
 
+:root {
+  --ink-900: #0A1F26;
+  --ink-800: #102B34;
+  --ink-700: #16373F;
+  --line-dark: rgba(255, 255, 255, 0.10);
+  --paper: #FBFAF8;
+  --paper-2: #F3F0EA;
+  --text: #0F1E24;
+  --muted: #5B6A70;
+  --muted-dark: #A9B8BC;
+  --line: #E4DFD6;
+  --gold: #F2C14E;
+  --gold-deep: #8A6A12;
+  --halo: #1C6F7A;
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
   }
 
+  body {
+    background: var(--paper);
+    color: var(--text);
+  }
+
   h1, h2, h3, h4 {
     font-family: var(--font-display);
+    letter-spacing: -0.02em;
   }
 }
 
 @keyframes marquee-scroll {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
 
 .animate-marquee {
   animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
