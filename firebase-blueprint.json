@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "PortfolioSkillProfile": {
+      "title": "PortfolioSkillProfile",
+      "description": "Ordered list of technical skill tags managed by an authenticated DB Academy portfolio owner.",
+      "type": "object",
+      "properties": {
+        "ownerUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the portfolio owner.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "skills": {
+          "type": "array",
+          "description": "Ordered list of up to 30 technical skill tag strings."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-modified timestamp."
+        }
+      },
+      "required": ["ownerUid", "skills", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/portfolioSkills/{userUid}": {
+      "schema": {
+        "$ref": "#/entities/PortfolioSkillProfile"
+      },
+      "description": "Stores each authenticated user's ordered technical skill tags."
+    }
+  }
+}
