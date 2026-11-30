@@ -192,47 +192,47 @@ export function PortfolioView({
 
       {/* Identity */}
       <div className="px-6 sm:px-10 pb-8">
-        <div className="relative -mt-16 sm:-mt-[72px] flex flex-col gap-6 pb-8 border-b border-zinc-200">
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
-            <div className="flex flex-col sm:flex-row sm:items-end gap-5 min-w-0">
-              <div className="relative w-[112px] h-[112px] sm:w-[120px] sm:h-[120px] rounded-[28px] border-4 border-white bg-slate-900 overflow-hidden shrink-0 shadow-[0_12px_30px_-10px_rgba(15,23,42,0.45)]">
-                {safeAvatarUrl ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={safeAvatarUrl}
-                    alt={displayName}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
-                  />
-                ) : fallbackAvatar ? (
-                  <Image
-                    src={fallbackAvatar}
-                    alt={displayName}
-                    fill
-                    sizes="120px"
-                    referrerPolicy="no-referrer"
-                    className="object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center font-display text-3xl font-bold tracking-tight text-white bg-gradient-to-br from-slate-700 to-slate-900">
-                    {initials}
-                  </div>
-                )}
-              </div>
+        <div className="relative flex flex-col gap-6 pb-8 border-b border-zinc-200">
+          <div className="-mt-16 sm:-mt-[72px] w-fit">
+            <div className="relative w-[112px] h-[112px] sm:w-[120px] sm:h-[120px] rounded-[28px] border-4 border-white bg-slate-900 overflow-hidden shrink-0 shadow-[0_12px_30px_-10px_rgba(15,23,42,0.45)]">
+              {safeAvatarUrl ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={safeAvatarUrl}
+                  alt={displayName}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                />
+              ) : fallbackAvatar ? (
+                <Image
+                  src={fallbackAvatar}
+                  alt={displayName}
+                  fill
+                  sizes="120px"
+                  referrerPolicy="no-referrer"
+                  className="object-cover"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center font-display text-3xl font-bold tracking-tight text-white bg-gradient-to-br from-slate-700 to-slate-900">
+                  {initials}
+                </div>
+              )}
+            </div>
+          </div>
 
-              <div className="space-y-2 pb-1 min-w-0">
-                <p className="font-mono text-[11px] tracking-[0.14em] text-slate-400 uppercase">
-                  /{profile.slug}
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 bg-white pt-1">
+            <div className="space-y-2 min-w-0">
+              <p className="font-mono text-[11px] tracking-[0.14em] text-slate-400 uppercase">
+                /{profile.slug}
+              </p>
+              <h1 className="font-display text-[32px] sm:text-[40px] font-bold tracking-tight text-slate-950 text-balance leading-[1.05]">
+                {displayName}
+              </h1>
+              {profile.headline && (
+                <p className="text-[17px] sm:text-[18px] leading-snug font-medium text-slate-600 max-w-2xl">
+                  {profile.headline}
                 </p>
-                <h1 className="font-display text-[32px] sm:text-[40px] font-bold tracking-tight text-slate-950 text-balance leading-[1.05]">
-                  {displayName}
-                </h1>
-                {profile.headline && (
-                  <p className="text-[17px] sm:text-[18px] leading-snug font-medium text-slate-600 max-w-2xl">
-                    {profile.headline}
-                  </p>
-                )}
-              </div>
+              )}
             </div>
 
             <div className="flex flex-wrap items-center gap-3 shrink-0">

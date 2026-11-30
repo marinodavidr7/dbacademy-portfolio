@@ -34,6 +34,9 @@ import { SAMPLE_PORTFOLIOS, type PortfolioSkillGroup } from '@/lib/portfolio/sho
 export default function DashboardPage() {
   const { user, loading, error: authError, signInGoogle, logout, getToken } = useAuth();
   const [profile, setProfile] = useState<PortfolioProfile | null>(null);
+  const [profileLoading, setProfileLoading] = useState(false);
+  const [profileLoadError, setProfileLoadError] = useState<string | null>(null);
+  const [profileReload, setProfileReload] = useState(0);
   const [skills, setSkills] = useState<string[]>([]);
   const [skillInput, setSkillInput] = useState('');
   const [skillError, setSkillError] = useState<string | null>(null);
@@ -49,22 +52,38 @@ export default function DashboardPage() {
   useEffect(() => {
     if (!user) return;
     let active = true;
+    const controller = new AbortController();
+    const timeoutId = window.setTimeout(() => controller.abort(), 8000);
+    setProfileLoading(true);
+    setProfileLoadError(null);
     (async () => {
       try {
         const token = await getToken();
         const res = await fetch('/api/portfolio/me', {
-          headers: { Authorization: `Bearer ${token}` },
+          headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+          signal: controller.signal,
         });
-        const data = await res.json();
+        const raw = await res.text();
+        let data: any = null;
+        try { data = raw ? JSON.parse(raw) : null; } catch { data = null; }
         if (!active) return;
-        if (res.ok) setProfile(data.profile);
-        else setMsg({ type: 'err', text: data.error || 'Error cargando perfil' });
+        if (res.ok && data?.profile) {
+          setProfile(data.profile);
+          setProfileLoadError(null);
+        } else {
+          const text = data?.error || (raw && !raw.startsWith('<') ? raw.slice(0, 180) : '');
+          setProfileLoadError(text || `No se pudo cargar el perfil (HTTP ${res.status}).`);
+        }
       } catch (err) {
         if (!active) return;
-        setMsg({
-          type: 'err',
-          text: err instanceof Error ? err.message : 'Error cargando perfil',
-        });
+        if (err instanceof DOMException && err.name === 'AbortError') {
+          setProfileLoadError('La carga del perfil tardó demasiado. Verifica la sesión o reintenta.');
+        } else {
+          setProfileLoadError(err instanceof Error ? err.message : 'Error cargando perfil');
+        }
+      } finally {
+        window.clearTimeout(timeoutId);
+        if (active) setProfileLoading(false);
       }
     })();
 
@@ -97,8 +116,10 @@ export default function DashboardPage() {
 
     return () => {
       active = false;
+      controller.abort();
+      window.clearTimeout(timeoutId);
     };
-  }, [user, getToken]);
+  }, [user, getToken, profileReload]);
 
   const fieldErrors = useMemo(
     () => (profile ? validateProfileFields(profile) : {}),
@@ -424,13 +445,16 @@ export default function DashboardPage() {
 
       <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {!profile ? (
-          msg?.type === 'err' ? (
-            <div className="bg-red-50 border border-red-200 rounded-2xl p-6 text-sm text-red-700">
-              {msg.text}
+          profileLoadError ? (
+            <div className="bg-red-50 border border-red-200 rounded-2xl p-6 text-sm text-red-700 space-y-3">
+              <p className="font-medium">No se pudo cargar tu perfil.</p>
+              <p>{profileLoadError}</p>
+              <button type="button" onClick={() => setProfileReload((v) => v + 1)} className="inline-flex items-center gap-2 rounded-lg bg-red-700 px-4 py-2 text-white text-sm font-medium hover:bg-red-800">Reintentar</button>
             </div>
           ) : (
-            <div className="bg-white border border-zinc-200 rounded-2xl p-8 text-sm text-zinc-500">
-              Cargando datos del perfil...
+            <div className="bg-white border border-zinc-200 rounded-2xl p-8 text-sm text-zinc-500 space-y-3">
+              <p>{profileLoading ? 'Cargando datos del perfil...' : 'Preparando tu perfil...'}</p>
+              <button type="button" onClick={() => setProfileReload((v) => v + 1)} className="inline-flex items-center gap-2 rounded-lg border border-zinc-300 px-3 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50">Reintentar</button>
             </div>
           )
         ) : (

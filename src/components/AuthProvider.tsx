@@ -22,12 +22,38 @@ type AuthCtx = {
 
 const Ctx = createContext<AuthCtx | null>(null);
 
+const DEV_BYPASS =
+  process.env.NODE_ENV === 'development' &&
+  process.env.NEXT_PUBLIC_DEV_BYPASS_AUTH === 'true';
+
+const DEV_USER = {
+  uid: 'dev-local-user',
+  email: 'dev@local.test',
+  displayName: 'Usuario Local',
+  photoURL: null,
+  emailVerified: true,
+  isAnonymous: false,
+  metadata: {},
+  providerData: [],
+  refreshToken: '',
+  tenantId: null,
+  delete: async () => undefined,
+  getIdToken: async () => 'dev-bypass-token',
+  getIdTokenResult: async () => ({ token: 'dev-bypass-token' } as any),
+  reload: async () => undefined,
+  toJSON: () => ({}),
+  phoneNumber: null,
+  providerId: 'firebase',
+} as unknown as User;
+
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<User | null>(DEV_BYPASS ? DEV_USER : null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (DEV_BYPASS) return;
+
     let active = true;
     let unsubscribe: (() => void) | undefined;
 
@@ -76,10 +102,15 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       loading,
       error,
       getToken: async () => {
+        if (DEV_BYPASS) return 'dev-bypass-token';
         const current = getFirebaseAuth().currentUser ?? user;
         return current ? current.getIdToken() : null;
       },
       signInGoogle: async () => {
+        if (DEV_BYPASS) {
+          setUser(DEV_USER);
+          return;
+        }
         const auth = getFirebaseAuth();
         const provider = new GoogleAuthProvider();
         provider.setCustomParameters({ prompt: 'select_account' });
@@ -89,6 +120,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setLoading(false);
       },
       logout: async () => {
+        if (DEV_BYPASS) {
+          setUser(DEV_USER);
+          return;
+        }
         await signOut(getFirebaseAuth());
         setUser(null);
       },

@@ -11,6 +11,10 @@ import { getFirebaseAuth, getFirebaseDb } from './client';
 export const MAX_SKILLS = 30;
 export const MAX_SKILL_LENGTH = 40;
 
+const DEV_BYPASS =
+  process.env.NODE_ENV === 'development' &&
+  process.env.NEXT_PUBLIC_DEV_BYPASS_AUTH === 'true';
+
 export const SUGGESTED_SKILLS = [
   'PostgreSQL',
   'TypeScript',
@@ -131,6 +135,7 @@ export function moveSkillItem(skills: string[], fromIndex: number, toIndex: numb
 }
 
 export async function loadUserSkills(userUid: string): Promise<string[]> {
+  if (DEV_BYPASS && userUid === 'dev-local-user') return [];
   const path = `portfolioSkills/${userUid}`;
   try {
     await testFirestoreConnection();
@@ -146,6 +151,7 @@ export async function loadUserSkills(userUid: string): Promise<string[]> {
 
 export async function saveUserSkills(userUid: string, skills: string[]): Promise<string[]> {
   const sanitized = sanitizeSkillList(skills);
+  if (DEV_BYPASS && userUid === 'dev-local-user') return sanitized;
   const path = `portfolioSkills/${userUid}`;
   const db = getFirebaseDb();
   const ref = doc(db, 'portfolioSkills', userUid);

@@ -129,7 +129,7 @@ export default function Home() {
                   <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] border border-[var(--line-dark)] bg-[linear-gradient(160deg,var(--ink-700),var(--ink-800))]">
                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(28,111,122,.35),transparent_58%)]" aria-hidden="true" />
                     <div className="absolute inset-x-0 top-0 h-24 bg-[linear-gradient(to_bottom,rgba(255,255,255,.06),transparent)]" aria-hidden="true" />
-                    <div className="relative flex h-full flex-col items-center justify-center p-8 text-center">
+                    <div className="relative flex h-full flex-col items-center justify-center px-8 pb-28 pt-8 text-center">
                       <div className="grid h-32 w-32 place-items-center rounded-[32px] border border-[rgba(242,193,78,.45)] bg-[rgba(10,31,38,.35)] font-display text-5xl font-extrabold text-[var(--gold)] shadow-[0_0_0_1px_rgba(255,255,255,.04)]">
                         {LANDING_OWNER.monogram}
                       </div>
@@ -137,13 +137,13 @@ export default function Home() {
                       <p className="mt-2 max-w-[24ch] text-sm leading-[1.6] text-[var(--muted-dark)]">{LANDING_OWNER.role}</p>
                       <div className="mt-8 h-px w-16 bg-[rgba(242,193,78,.55)]" aria-hidden="true" />
                     </div>
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[var(--ink-900)] via-[rgba(10,31,38,.45)] to-transparent p-6">
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[var(--ink-900)] via-[rgba(10,31,38,.72)] to-transparent p-6 pt-16">
                       <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--gold)]">Plataforma</p>
                       <p className="mt-2 font-display text-xl font-bold text-white">Identidad técnica con criterio editorial.</p>
                     </div>
                   </div>
 
-                  <div className="absolute -bottom-5 -left-2 right-2 rounded-[18px] border border-[var(--line-dark)] bg-[rgba(16,43,52,.92)] p-4 backdrop-blur-[10px] sm:-left-6 sm:right-auto sm:w-[280px]">
+                  <div className="mt-4 rounded-[18px] border border-[var(--line-dark)] bg-[rgba(16,43,52,.92)] p-4 backdrop-blur-[10px]">
                     <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--muted-dark)]">Herramientas que usa</p>
                     <div className="mt-3 flex flex-wrap gap-2">
                       {LANDING_TOOLS.slice(0, 4).map((tool) => (
