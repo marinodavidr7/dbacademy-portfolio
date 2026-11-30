@@ -3,13 +3,22 @@ import { requireAuthUser } from '@/lib/auth/server';
 import { getMyProfile, updateMyProfile } from '@/lib/portfolio/service';
 import { validateProfileFields } from '@/lib/portfolio/validation';
 
+function getErrorMessage(e: unknown): string {
+  if (e instanceof Error) return e.message;
+  if (e && typeof e === 'object' && 'message' in e && typeof (e as { message: unknown }).message === 'string') {
+    return (e as { message: string }).message;
+  }
+  return 'ERROR';
+}
+
 export async function GET() {
   try {
     const user = await requireAuthUser();
     const profile = await getMyProfile(user);
     return NextResponse.json({ profile });
   } catch (e) {
-    const msg = e instanceof Error ? e.message : 'ERROR';
+    const msg = getErrorMessage(e);
+    console.error('[GET /api/portfolio/me]', e);
     return NextResponse.json({ error: msg }, { status: msg === 'UNAUTHORIZED' ? 401 : 500 });
   }
 }
@@ -35,7 +44,8 @@ export async function PATCH(req: Request) {
     const profile = await updateMyProfile(user.uid, patch);
     return NextResponse.json({ profile });
   } catch (e) {
-    const msg = e instanceof Error ? e.message : 'ERROR';
+    const msg = getErrorMessage(e);
+    console.error('[PATCH /api/portfolio/me]', e);
     return NextResponse.json({ error: msg }, { status: msg === 'UNAUTHORIZED' ? 401 : 500 });
   }
 }

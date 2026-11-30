@@ -36,10 +36,26 @@ function slugify(input: string): string {
     .slice(0, 60) || 'portfolio';
 }
 
+async function ensureUser(user: { uid: string; name: string | null; email: string | null }) {
+  const db = getSupabaseServer();
+  const { error } = await db.from('users').upsert(
+    {
+      uid: user.uid,
+      display_name: user.name || user.email?.split('@')[0] || 'Usuario',
+      role: 'student',
+      preferred_language: 'es',
+      preferred_theme: 'light',
+    },
+    { onConflict: 'uid', ignoreDuplicates: true },
+  );
+  if (error) throw error;
+}
+
 export async function getOrCreateProfile(user: { uid: string; name: string | null; email: string | null }): Promise<PortfolioProfile> {
   if (DEV_BYPASS && user.uid === 'dev-local-user') return DEV_PROFILE;
 
   const db = getSupabaseServer();
+  await ensureUser(user);
   const existing = await db.from('portfolio_profiles').select('*').eq('user_uid', user.uid).maybeSingle();
   if (existing.error) throw existing.error;
   if (existing.data) return existing.data as PortfolioProfile;
